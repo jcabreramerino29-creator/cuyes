@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¿Cuál sale primero? · Cuyes de autor · @caja_de_ideas</title>
+  <meta name="description" content="Encuesta anónima: ayuda a elegir las camisetas de cuyes que salen primero. Carnaval de Pasto · Nariño.">
+  <meta name="theme-color" content="#f3efe7">
+  <meta property="og:title" content="¿Cuál sale primero? · Cuyes de autor">
+  <meta property="og:description" content="13 camisetas con ilustraciones de cuyes. Califica tus favoritas en 2 minutos. Es anónimo.">
+  <meta property="og:image" content="assets/mockups/09_126_el_grito_NEGRA.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preload" as="image" href="assets/mockups/01_A2_set_bolsillo_espalda_piramide_NEGRA.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="banner-prueba" class="banner-prueba" hidden>Modo prueba · los votos no se envían al Sheet</div>
+
+  <header class="barra" id="barra">
+    <span class="marca">@caja_de_ideas</span>
+    <span class="contador" aria-live="polite">Has calificado <b id="cuenta">0</b> de <span id="total">13</span></span>
+    <span class="progreso" aria-hidden="true"><span id="progreso-relleno"></span></span>
+  </header>
+
+  <main id="encuesta">
+    <section class="intro">
+      <p class="kicker">Colección Carnaval · Pasto, Nariño</p>
+      <h1>Ayuda a elegir los diseños que salen primero</h1>
+      <p class="bajada">13 camisetas de autor con ilustraciones de cuyes. Califica del 1 al 5 las que quieras: no hace falta calificarlas todas. Es anónimo y toma 2 minutos.</p>
+      <p class="nota-ia"><b>Sobre las imágenes:</b> son versiones creadas con IA para facilitar la previsualización de las ideas. El diseño final será interpretado a mano por @caja_de_ideas para darle el toque humano.</p>
+      <a class="boton" href="#disenos">Empezar</a>
+    </section>
+
+    <section id="disenos" class="disenos" aria-label="Diseños"></section>
+
+    <section class="cierre" id="cierre">
+      <h2>Para terminar</h2>
+      <p class="nota">Todo es opcional.</p>
+
+      <fieldset class="campo">
+        <legend>Si sale tu favorita, ¿qué talla usas?</legend>
+        <div class="tallas" id="tallas">
+          <label><input type="radio" name="talla" value="S"><span>S</span></label>
+          <label><input type="radio" name="talla" value="M"><span>M</span></label>
+          <label><input type="radio" name="talla" value="L"><span>L</span></label>
+          <label><input type="radio" name="talla" value="XL"><span>XL</span></label>
+          <label class="ancha"><input type="radio" name="talla" value="Prefiero no decir"><span>Prefiero no decir</span></label>
+        </div>
+      </fieldset>
+
+      <label class="campo">
+        <span class="etiqueta">Comentario sobre la colección</span>
+        <textarea id="comentario-general" rows="3" maxlength="1000" placeholder="¿Qué falta, qué sobra, qué te encantaría ver?"></textarea>
+      </label>
+
+      <label class="campo">
+        <span class="etiqueta">¿Quieres aviso en preventa?</span>
+        <input id="contacto" type="text" maxlength="100" autocomplete="off" inputmode="text" placeholder="Tu @ de Instagram o tu WhatsApp">
+        <span class="ayuda">Opcional. Si lo dejas vacío, tu respuesta es 100 % anónima.</span>
+      </label>
+
+      <p class="aviso" id="aviso-minimo"></p>
+      <button class="boton boton-grande" id="enviar" type="button">Enviar mi voto</button>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <section id="gracias" class="gracias" hidden>
+    <p class="kicker">Voto recibido</p>
+    <h1>Gracias por ayudar a elegir</h1>
+    <p class="bajada">Estas fueron tus favoritas. Si te dan ganas, comparte la encuesta: entre más votos, mejor sale la colección.</p>
+    <ol class="top" id="top"></ol>
+    <div class="acciones">
+      <button class="boton" id="compartir" type="button">Compartir la encuesta</button>
+      <button class="enlace" id="cambiar" type="button">Cambiar mi voto</button>
+    </div>
+    <p class="nota" id="copiado" hidden>Enlace copiado.</p>
+  </section>
+
+  <a href="#cierre" class="flotante" id="flotante" hidden>Ir a enviar →</a>
+
+  <div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Ampliar diseño">
+    <button class="visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar">×</button>
+    <div class="visor-lienzo" id="visor-lienzo"><img id="visor-img" alt=""></div>
+    <p class="visor-pie" id="visor-pie"></p>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
