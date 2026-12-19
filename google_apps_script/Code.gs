@@ -156,7 +156,7 @@ function crearResumen_() {
 
   // Ranking por diseño (A:F)
   hoja.getRange('A1').setValue('RANKING POR DISEÑO');
-  hoja.getRange('A2').setFormula(
+  formula_(hoja, 'A2',
     '=IFERROR(QUERY(' + R + '!A1:K, "select C, D, E, count(F), avg(F), sum(G) where C <> \'\' ' +
     'group by C, D, E order by avg(F) desc, sum(G) desc ' +
     "label C 'id', D 'diseño', E 'color', count(F) '# votos', avg(F) 'promedio ★', sum(G) '# sí la compraría'\", 1), \"Aún no hay votos\")"
@@ -165,34 +165,34 @@ function crearResumen_() {
 
   // Totales y tallas (H:I)
   hoja.getRange('H1').setValue('PERSONAS QUE VOTARON');
-  hoja.getRange('H2').setFormula('=COUNTUNIQUE(' + R + '!B2:B)');
+  formula_(hoja, 'H2','=COUNTUNIQUE(' + R + '!B2:B)');
   hoja.getRange('H4').setValue('TALLAS (una por persona)');
-  hoja.getRange('H5').setFormula(
+  formula_(hoja, 'H5',
     '=IFERROR(QUERY(UNIQUE({' + R + '!B2:B, ' + R + '!I2:I}), "select Col2, count(Col1) where Col2 <> \'\' ' +
     "group by Col2 order by count(Col1) desc label Col2 'talla', count(Col1) 'personas'\", 0), \"—\")"
   );
 
   // Comentarios por diseño (K:M)
   hoja.getRange('K1').setValue('COMENTARIOS POR DISEÑO');
-  hoja.getRange('K2').setFormula(
+  formula_(hoja, 'K2',
     '=IFERROR(QUERY(' + R + '!A1:K, "select D, F, H where H <> \'\' order by D, F desc ' +
     "label D 'diseño', F '★', H 'comentario'\", 1), \"Aún no hay comentarios\")"
   );
 
   // Comentarios generales (O:P) y contactos de preventa (R)
   hoja.getRange('O1').setValue('COMENTARIOS GENERALES');
-  hoja.getRange('O2').setFormula(
+  formula_(hoja, 'O2',
     '=IFERROR(UNIQUE(FILTER({' + R + '!J2:J, ' + R + '!I2:I}, ' + R + '!J2:J <> "")), "Aún no hay")'
   );
   hoja.getRange('R1').setValue('CONTACTOS PREVENTA');
-  hoja.getRange('R2').setFormula(
+  formula_(hoja, 'R2',
     '=IFERROR(UNIQUE(FILTER(' + R + '!K2:K, ' + R + '!K2:K <> "")), "Aún no hay")'
   );
 
   // ¿Cuál prefieres? (T:V)
   hojaPreferencias_();
   hoja.getRange('T1').setValue('¿CUÁL PREFIERES? (versiones parecidas)');
-  hoja.getRange('T2').setFormula(
+  formula_(hoja, 'T2',
     '=IFERROR(QUERY(' + HOJA_PREFERENCIAS + '!A1:E, "select C, E, count(B) where C <> \'\' ' +
     "group by C, E order by C, count(B) desc label C 'grupo', E 'versión elegida', count(B) 'personas'\", 1), \"Aún no hay\")"
   );
@@ -206,6 +206,29 @@ function crearResumen_() {
   hoja.setColumnWidth(18, 200);
   hoja.setColumnWidth(20, 180);
   hoja.setColumnWidth(21, 320);
+}
+
+/**
+ * Escribe una fórmula en sintaxis inglesa (comas). Si la hoja está en una
+ * configuración regional con coma decimal (p. ej. es_ES, es_CO), Sheets la marca
+ * como #ERROR!: entonces se reescribe con «;» y, dentro de {…}, con «\».
+ */
+function formula_(hoja, celda, f) {
+  const r = hoja.getRange(celda);
+  r.setFormula(f);
+  SpreadsheetApp.flush();
+  if (r.getDisplayValue() !== '#ERROR!') return;
+  let out = '', enTexto = false, llaves = 0;
+  for (const ch of f) {
+    if (ch === '"') enTexto = !enTexto;
+    if (!enTexto) {
+      if (ch === '{') llaves++;
+      if (ch === '}') llaves--;
+      if (ch === ',') { out += llaves > 0 ? '\\' : ';'; continue; }
+    }
+    out += ch;
+  }
+  r.setFormula(out);
 }
 
 /** Borra filas anteriores de la misma sesión (reenvío = reemplazo). */
