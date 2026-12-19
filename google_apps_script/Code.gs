@@ -11,6 +11,12 @@
  * anteriores se reemplazan: nunca hay votos duplicados por sesión.
  */
 
+// Si el script es un proyecto aparte (no creado desde Extensiones → Apps Script),
+// pega aquí el ID del Google Sheet: lo que va entre /d/ y /edit en su URL.
+// Si el script está dentro del Sheet, déjalo vacío.
+const SHEET_ID = '';
+function libro_() { return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActive(); }
+
 const HOJA_RESPUESTAS = 'Respuestas';
 const HOJA_RESUMEN = 'Resumen';
 const HOJA_PREFERENCIAS = 'Preferencias';
@@ -67,7 +73,7 @@ function doPost(e) {
       hojaP.getRange(hojaP.getLastRow() + 1, 1, filasP.length, ENC_PREFERENCIAS.length).setValues(filasP);
     }
 
-    if (!SpreadsheetApp.getActive().getSheetByName(HOJA_RESUMEN)) crearResumen_();
+    if (!libro_().getSheetByName(HOJA_RESUMEN)) crearResumen_();
 
     return respuesta_({ ok: true, filas: filas.length });
   } catch (err) {
@@ -84,7 +90,7 @@ function doGet() {
 
 /** Ejecutar UNA vez desde el editor: crea y formatea las pestañas. */
 function configurar() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = libro_();
   ss.setSpreadsheetTimeZone(ZONA_HORARIA);
   hojaRespuestas_();
   hojaPreferencias_();
@@ -105,7 +111,7 @@ function probarConVotoFalso() {
 // ── Internas ─────────────────────────────────────────────────────
 
 function hojaRespuestas_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = libro_();
   let hoja = ss.getSheetByName(HOJA_RESPUESTAS);
   if (!hoja) {
     hoja = ss.getSheets().length === 1 && ss.getSheets()[0].getLastRow() === 0
@@ -128,7 +134,7 @@ function hojaRespuestas_() {
 }
 
 function hojaPreferencias_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = libro_();
   const hoja = ss.getSheetByName(HOJA_PREFERENCIAS) || ss.insertSheet(HOJA_PREFERENCIAS);
   if (hoja.getLastRow() === 0) {
     hoja.getRange(1, 1, 1, ENC_PREFERENCIAS.length).setValues([ENC_PREFERENCIAS])
@@ -143,7 +149,7 @@ function hojaPreferencias_() {
 }
 
 function crearResumen_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = libro_();
   const hoja = ss.getSheetByName(HOJA_RESUMEN) || ss.insertSheet(HOJA_RESUMEN);
   hoja.clear();
   const R = HOJA_RESPUESTAS;
@@ -200,7 +206,6 @@ function crearResumen_() {
   hoja.setColumnWidth(18, 200);
   hoja.setColumnWidth(20, 180);
   hoja.setColumnWidth(21, 320);
-  ss.setActiveSheet(hoja);
 }
 
 /** Borra filas anteriores de la misma sesión (reenvío = reemplazo). */
