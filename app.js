@@ -309,7 +309,7 @@
 
   $("#compartir").addEventListener("click", async () => {
     const url = location.origin + location.pathname;
-    const datos = { title: "¿Cuál sale primero? · Cuyes de autor", text: "Ayuda a elegir las camisetas de cuyes que salen primero 👇", url };
+    const datos = { title: "Mundo Cuyero · ¿Cuál sale primero?", text: "Ayuda a elegir las camisetas de Mundo Cuyero que salen primero 👇", url };
     try {
       if (navigator.share) { await navigator.share(datos); return; }
       await navigator.clipboard.writeText(url);

@@ -62,6 +62,11 @@ h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; font-weight: 800;
 .boton-grande { width: 100%; min-height: 56px; font-size: 17px; }
 .enlace { background: none; border: 0; color: var(--gris); text-decoration: underline; padding: 12px; cursor: pointer; }
 
+.coleccion {
+  margin: -4px 0 18px; font-size: 18px; color: var(--gris); letter-spacing: .01em;
+}
+.coleccion b { color: var(--tinta); font-weight: 800; letter-spacing: -.01em; }
+.nota-ia a { color: var(--tinta); font-weight: 600; }
 .nota-ia {
   margin: -8px 0 24px; padding: 12px 14px; border-left: 2px solid var(--tinta);
   background: var(--papel); font-size: 14px; color: #3a3834; border-radius: 0 10px 10px 0;
